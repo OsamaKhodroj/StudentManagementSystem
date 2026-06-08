@@ -2,6 +2,7 @@
 using Pioneersacademy.Domains.Entities;
 using Pioneersacademy.Domains.Enums;
 using Pioneersacademy.Domains.Interfaces;
+using System.Xml.Linq;
 
 namespace Pioneersacademy.Services;
 
@@ -36,6 +37,10 @@ public class StudentService : IStudent
     {
         try
         {
+            var isValid = Validation(student.Name, student.PhoneNumber);
+            if (!isValid) 
+                throw new ArgumentException("Invalid student data.");
+               
             student.Id = GetNextId();
             student.StudentStatus = Status.Active;
             student.AccountStatus = AccountStatus.Active;
@@ -158,6 +163,16 @@ public class StudentService : IStudent
         return _students.Max(q => q.Id) + 1;
     }
 
+    private bool Validation(string name, string phoneNumber)
+    {
+        if (string.IsNullOrEmpty(name))
+            return false;
+
+        if (string.IsNullOrEmpty(phoneNumber))
+            return false;
+
+        return true;
+    }
 
     #endregion
 }
