@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ConsoleApp1/ConsoleApp1.csproj" />
+  <Project Path="Domains/Domains.csproj" Id="24de5a54-bac8-4e6a-9ed8-6db6d065a9af" />
+  <Project Path="Services/Services.csproj" Id="179644ba-5f0a-40c3-b2ea-4fa7623656ab" />
+</Solution>
